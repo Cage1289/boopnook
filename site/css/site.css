@@ -133,7 +133,7 @@ dt { font-weight: 700; margin-top: 1.15rem; }
 dd { margin: .1rem 0 0; opacity: .88; max-width: 34rem; }
 
 .get { background: linear-gradient(var(--p1), var(--s3)); }
-.get-words { display: grid; gap: 1.5rem; justify-items: start; max-width: 42rem; }
+.get-words { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; justify-items: start; max-width: 42rem; }
 .get ol { padding-left: 1.4rem; display: grid; gap: .7rem; font-size: 1.15rem; }
 .get li::marker { font-weight: 800; }
 details { width: 100%; }
