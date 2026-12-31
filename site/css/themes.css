@@ -1,0 +1,51 @@
+/* The ten themes, with the same colours as in the app. */
+[data-theme="aurora"] {
+  --a: #40e6c2; --b: #9475ff; --p1: #121424; --p2: #121c26; --ink: #ffffff; --on: #0b0b14;
+  --s1: #14143d; --s2: #2b4075; --s3: #4c9999; --h1: #245766; --h2: #17364a; --orb: #edfaff;
+  --card: rgb(255 255 255 / .06); color-scheme: dark;
+}
+[data-theme="ember"] {
+  --a: #ffa842; --b: #ff4c8f; --p1: #24121f; --p2: #1f1217; --ink: #ffffff; --on: #0b0b14;
+  --s1: #451c52; --s2: #d14c66; --s3: #ffb26b; --h1: #802b4c; --h2: #4c1a38; --orb: #ffe099;
+  --card: rgb(255 255 255 / .06); color-scheme: dark;
+}
+[data-theme="lagoon"] {
+  --a: #3da3ff; --b: #5cf0b2; --p1: #0a1729; --p2: #0a212e; --ink: #ffffff; --on: #0b0b14;
+  --s1: #0d336b; --s2: #146b9e; --s3: #40b8bd; --h1: #1a758c; --h2: #edd199; --orb: transparent;
+  --card: rgb(255 255 255 / .06); color-scheme: dark;
+}
+[data-theme="graphite"] {
+  --a: #f7f7f7; --b: #8f99ad; --p1: #14141a; --p2: #121217; --ink: #ffffff; --on: #0b0b14;
+  --s1: #262930; --s2: color-mix(in srgb, #262930, #3d424f); --s3: #3d424f; --h1: #30333d; --h2: #21242b; --orb: #d9d9d9;
+  --card: rgb(255 255 255 / .06); color-scheme: dark;
+}
+[data-theme="sakura"] {
+  --a: #ff80ab; --b: #ffb89e; --p1: #fff4f6; --p2: #ffe8f0; --ink: #5c2940; --on: #5c2940;
+  --s1: #ffc9de; --s2: #ffe3eb; --s3: #fff7f0; --h1: #ffbad1; --h2: #b2dba8; --orb: #fffaed;
+  --card: rgb(255 255 255 / .62); color-scheme: light;
+}
+[data-theme="matcha"] {
+  --a: #73c266; --b: #c9db61; --p1: #f6fbed; --p2: #e8f2d9; --ink: #264226; --on: #264226;
+  --s1: #c7ebc7; --s2: color-mix(in srgb, #c7ebc7, #f0fadb); --s3: #f0fadb; --h1: #99cf87; --h2: #6ead63; --orb: #fff2ad;
+  --card: rgb(255 255 255 / .62); color-scheme: light;
+}
+[data-theme="honey"] {
+  --a: #ffbd38; --b: #ff8a5c; --p1: #fffae8; --p2: #fff1d1; --ink: #573612; --on: #573612;
+  --s1: #ffd980; --s2: color-mix(in srgb, #ffd980, #fff2c2); --s3: #fff2c2; --h1: #ffbf5c; --h2: #f09c40; --orb: #fffce0;
+  --card: rgb(255 255 255 / .62); color-scheme: light;
+}
+[data-theme="candy"] {
+  --a: #ff8ccc; --b: #80b5ff; --p1: #f7f4ff; --p2: #ffedf7; --ink: #47306b; --on: #47306b;
+  --s1: #b2d4ff; --s2: #e8d6ff; --s3: #ffd9ed; --h1: #d4bfff; --h2: #ffb8db; --orb: #fff7cc;
+  --card: rgb(255 255 255 / .62); color-scheme: light;
+}
+[data-theme="lullaby"] {
+  --a: #bfabff; --b: #ffb5db; --p1: #1c1733; --p2: #241a3b; --ink: #ffffff; --on: #0b0b14;
+  --s1: #1f174c; --s2: #523d8f; --s3: #ad80c2; --h1: #473680; --h2: #2e215c; --orb: #fff2c7;
+  --card: rgb(255 255 255 / .06); color-scheme: dark;
+}
+[data-theme="snowday"] {
+  --a: #61adff; --b: #99dbff; --p1: #f4faff; --p2: #e3f1ff; --ink: #1f3861; --on: #1f3861;
+  --s1: #9ec9f7; --s2: color-mix(in srgb, #9ec9f7, #dbf0ff); --s3: #dbf0ff; --h1: #cce6fc; --h2: #ffffff; --orb: #fffceb;
+  --card: rgb(255 255 255 / .62); color-scheme: light;
+}

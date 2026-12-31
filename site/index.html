@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boopnook: your notch, put to work by a cat</title>
+<meta name="description" content="Boopnook is a small Mac app that puts your meetings, to-dos, files, clipboard, music and a volume slider for each app in the notch, with a pet for company. No account, no tracking.">
+<meta name="theme-color" content="#14143d">
+<meta property="og:title" content="Boopnook: your notch, put to work by a cat">
+<meta property="og:description" content="Meetings, to-dos, files, clipboard, music and a volume slider for each app, one hover away. And seven pets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boopnook.pages.dev/">
+<meta property="og:image" content="https://boopnook.pages.dev/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The open island with meetings and to-dos, above Boopnook's seven pets">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://boopnook.pages.dev/">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="hills" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+    <path class="far" d="M0 1000V820C120 820 165 600 300 600C615 600 720 820 1000 820V1000Z"/>
+    <path class="near" d="M0 1000V878C280 878 385 730 700 730C835 730 880 878 1000 878V1000Z"/>
+  </symbol>
+</svg>
+
+<header class="island" id="island">
+  <button class="island-rest" id="island-button" aria-expanded="false" aria-controls="island-menu">
+    <span class="face" aria-hidden="true"><canvas id="face" width="112" height="112"></canvas></span>
+    <span class="now" id="now">Boopnook</span>
+    <svg class="more" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+    <span class="hidden">Menu</span>
+  </button>
+  <nav class="island-menu" id="island-menu" aria-label="On this page">
+    <a href="#useful">What it does</a><a href="#film">Film</a><a href="#friends">Friends</a><a href="#safe">Is it safe?</a>
+    <a class="pill" href="#get">Get Boopnook</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="hero">
+  <div class="orb" aria-hidden="true"></div>
+  <canvas class="drift" id="drift" aria-hidden="true"></canvas>
+  <svg class="land" aria-hidden="true"><use href="#hills"/></svg>
+  <div class="hero-words">
+    <h1>Your notch, put to work by <span id="worker">a cat</span></h1>
+    <p>Rest the pointer on the notch and your next meeting, to-dos, files, clipboard, music and a volume slider for each app are there. Move away and only the pet stays.</p>
+    <div class="actions">
+      <a class="button" href="/download/Boopnook-0.1.0.zip" download>Download for Mac</a>
+      <a class="button quiet" href="#useful">See what it does</a>
+    </div>
+    <p class="fine">Version 0.1, macOS 14 or later, 3 MB. <a href="#get">How to open it</a></p>
+  </div>
+  <button class="roamer" id="roamer" aria-label="Pet Mochi the cat"><canvas width="216" height="232"></canvas></button>
+  <svg class="ball" id="ball" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M5 17c12-6 27-4 38 6M3 28c13-7 29-4 39 5M9 38c9-6 20-5 28 1M17 4c-6 12-5 29 4 41M31 4c6 12 6 27 0 40"/></svg>
+  <div class="play"><p id="hint">Click your pet. Pick it up. Throw it. It likes that.</p><button class="button quiet small" id="throw">Throw a ball</button></div>
+</section>
+
+<section class="useful" id="useful">
+  <div class="stick">
+  <div class="lead">
+    <h2>One hover instead of five windows</h2>
+    <p>The calendar, the player, the mixer, the clipboard and the app you just left, all in one place at the top of the screen.</p>
+  </div>
+  <div class="demo">
+    <div class="tabs" role="tablist" aria-label="What the island shows" id="tabs">
+      <button role="tab" id="t-today" aria-controls="screen" aria-selected="true" data-art="today">Today</button>
+      <button role="tab" id="t-sound" aria-controls="screen" aria-selected="false" tabindex="-1" data-art="sound">Sound</button>
+      <button role="tab" id="t-jump" aria-controls="screen" aria-selected="false" tabindex="-1" data-art="jump">Jump back in</button>
+      <button role="tab" id="t-clips" aria-controls="screen" aria-selected="false" tabindex="-1" data-art="clips">Clipboard</button>
+      <button role="tab" id="t-home" aria-controls="screen" aria-selected="false" tabindex="-1" data-art="home">Now playing</button>
+      <button role="tab" id="t-volume" aria-controls="screen" aria-selected="false" tabindex="-1" data-art="volume">Volume</button>
+    </div>
+    <div class="screen" id="screen" role="tabpanel" aria-labelledby="t-today">
+      <svg class="land" aria-hidden="true"><use href="#hills"/></svg>
+      <div class="shape"><div class="blob" id="blob"></div>
+      <img id="shot" src="/art/island-today.webp" width="1200" height="564" loading="lazy" alt="The open island with three meetings and four to-dos"></div>
+      <p id="shot-words">Join the next call, tick off a to-do or jot a note without leaving what you are doing. ⌃⌥⌘T opens it ready to type.</p>
+    </div>
+  </div>
+  </div>
+  <div class="day">
+    <h3>On an ordinary working day</h3>
+    <dl class="moments">
+      <div><dt>A meeting is ten minutes away</dt><dd>The notch counts down. A minute before, a <b>Join</b> button slides out for Zoom, Meet, Teams or Webex.</dd></div>
+      <div><dt>The music drowns out the call</dt><dd>Turn down the music alone. Every app has its own slider, and one click moves the sound to your headphones.</dd></div>
+      <div><dt>You need 25 quiet minutes</dt><dd>Start a focus session. The time left sits beside the notch, and your pet tells you when it is up.</dd></div>
+      <div><dt>A file has to get from here to there</dt><dd>Drop it on the notch, change windows, drag it out again. Or send it by AirDrop.</dd></div>
+      <div><dt>You copied over the thing you needed</dt><dd>⌃⌥⌘V brings back what you copied before. Passwords from a password manager are left out.</dd></div>
+      <div><dt>Claude Code is busy in another window</dt><dd>The notch says when it has finished and in which project, with a button to resume.</dd></div>
+      <div><dt>You are about to present</dt><dd>One click hides your private things and keeps the display awake. One click puts it all back.</dd></div>
+      <div><dt>Your camera is about to go on</dt><dd>Check yourself in the mirror first. The camera runs only while you look.</dd></div>
+      <div><dt>You have been sitting for 50 minutes</dt><dd>Your pet reminds you to stretch, and waits if you are in a meeting.</dd></div>
+      <div><dt>You like to automate</dt><dd>Links such as <code>boopnook://focus/25</code> work from Shortcuts and scripts.</dd></div>
+    </dl>
+    <p class="fine">Your calendar, the clipboard history and the Claude alerts stay off until you turn them on. Want no pet at all? Choose the plain pair of eyes, and everything here still works.</p>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <h2>One minute with Boopnook</h2>
+  <div class="grow"><video controls preload="none" playsinline poster="/media/poster.webp" width="1280" height="720" aria-label="Film: a cat peeks out of the notch, which opens to show music, meetings, to-dos, volume and recent apps, in between the seven pets playing. All words are on screen.">
+    <source src="/media/boopnook.mp4" type="video/mp4">
+  </video></div>
+  <p class="fine">Everything you see is the real app, with made-up songs and meetings.</p>
+</section>
+
+<section class="friends" id="friends">
+  <div class="lead">
+    <h2>And now, the cute part</h2>
+    <p>Seven friends, each with a trick that only it can do. Choose one and it goes to work at the top of this page.</p>
+  </div>
+  <div class="row" id="friend-row" role="radiogroup" aria-label="Friend"></div>
+  <div class="lead second">
+    <h2>Pick a mood</h2>
+    <p>Ten themes. In the app they change everything, down to the paw prints. Here they change the page.</p>
+  </div>
+  <div class="moods" id="moods" role="radiogroup" aria-label="Theme"></div>
+</section>
+
+<section class="safe" id="safe">
+  <div class="lead">
+    <h2>Is it safe?</h2>
+    <p>Here is all of it, including the parts that are not perfect yet.</p>
+  </div>
+  <div class="columns">
+    <div>
+      <h3>What Boopnook does with your things</h3>
+      <dl>
+        <dt>The code</dt><dd>All of it is <a href="https://github.com/Cage1289/boopnook" rel="noopener noreferrer">public on GitHub</a>, so you or someone you trust can check everything on this list.</dd>
+        <dt>Accounts, ads, analytics</dt><dd>None. There is no server to send anything to.</dd>
+        <dt>To-dos, note, settings</dt><dd>Kept on your Mac.</dd>
+        <dt>Copied text, meetings, song names</dt><dd>Kept in memory while Boopnook runs, then gone. Clipboard history and the calendar are off until you turn them on.</dd>
+        <dt>Camera, calendar, other apps' sound</dt><dd>macOS asks you before Boopnook can use any of them. The mirror never records.</dd>
+        <dt>The internet</dt><dd>Used for one thing: an album cover from YouTube or Spotify when macOS does not supply it. Their servers then see your address and which cover was asked for.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>What you should know first</h3>
+      <dl>
+        <dt>Apple has not checked it</dt><dd>This version is not notarized, so macOS stops it the first time and you decide whether to open it.</dd>
+        <dt>It is not sandboxed</dt><dd>Boopnook can reach more of your Mac than an App Store app could. It has to, to set the volume of other apps.</dd>
+        <dt>It uses a private Apple service</dt><dd>That is how it sees what is playing. A macOS update could break that part.</dd>
+        <dt>It is version 0.1</dt><dd>One person made it, with Claude Code. Over 200 automated tests pass, and it will still have bugs.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="get-words">
+    <h2>Bring one home</h2>
+    <ol>
+      <li>Download the zip, open it, and drag <b>Boopnook</b> to Applications.</li>
+      <li>Open Boopnook. macOS will say it cannot check it. Close that message.</li>
+      <li>Go to <b>System Settings</b>, then <b>Privacy &amp; Security</b>, scroll down and press <b>Open Anyway</b>.</li>
+    </ol>
+    <a class="button" href="/download/Boopnook-0.1.0.zip" download>Download for Mac</a>
+    <p class="fine">macOS 14 or later, Apple silicon or Intel. Mac only. <a href="https://support.apple.com/en-au/102445" rel="noopener noreferrer">Apple's page about Open Anyway</a></p>
+    <details>
+      <summary>Or build it yourself, with no Open Anyway</summary>
+      <p>macOS does not stop an app that was built on the same Mac. You need Xcode, which is free, opened once so that it finishes setting up. Then run this in Terminal, a line at a time.</p>
+      <pre><code>git clone https://github.com/Cage1289/boopnook.git
+cd boopnook
+scripts/build.sh --release --toolchain swiftc
+cp -R build/Boopnook.app /Applications/
+open /Applications/Boopnook.app</code></pre>
+      <p><a href="https://github.com/Cage1289/boopnook" rel="noopener noreferrer">See the code on GitHub</a>. It is under the MIT licence, so you may change it and share it.</p>
+    </details>
+    <details>
+      <summary>Check that your download is the real one</summary>
+      <p>Run this in Terminal. The result should match the line below it.</p>
+      <pre><code>shasum -a 256 ~/Downloads/Boopnook-0.1.0.zip</code></pre>
+      <pre><code id="sum">845158beab9d47ca95ef088e623643893e897b43c3d6f6fe7cf4a00e42c13053</code></pre>
+      <button class="button quiet small" id="copy">Copy the line</button>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="land" aria-hidden="true"><use href="#hills"/></svg>
+  <div class="family" id="family" aria-hidden="true"></div>
+  <p>This page sets no cookies and loads nothing from anywhere else. Mac and macOS are trademarks of Apple Inc. Other names and logos belong to their owners, who have nothing to do with Boopnook.</p>
+</footer>
+</body>
+</html>

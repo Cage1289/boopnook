@@ -1,0 +1,4 @@
+module RimRealtime {
+    header "rim_render.h"
+    export *
+}
